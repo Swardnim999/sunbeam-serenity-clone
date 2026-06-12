@@ -590,30 +590,58 @@ function CycleScreen() {
                       <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
                         Symptoms
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {Array.from(new Set([...ALL_SYMPTOMS, ...draft.symptoms])).map((s) => {
-                          const active = draft.symptoms.includes(s);
-                          return (
-                            <button
-                              key={s}
-                              onClick={() =>
-                                setDraft({
-                                  ...draft,
-                                  symptoms: active
-                                    ? draft.symptoms.filter((x) => x !== s)
-                                    : [...draft.symptoms, s],
-                                })
-                              }
-                              className={`rounded-full border px-3 py-1 text-[11px] transition-all ${
-                                active
-                                  ? "border-transparent bg-gradient-to-br from-blush/70 to-peach/60 text-foreground shadow-soft"
-                                  : "glass border-white/40 text-foreground/70 dark:border-white/10"
-                              }`}
-                            >
-                              {s}
-                            </button>
+                      <div className="mt-2 space-y-3">
+                        {(() => {
+                          const all = Array.from(
+                            new Set([...ALL_SYMPTOMS, ...draft.symptoms]),
                           );
-                        })}
+                          const groups = SYMPTOM_GROUPS.map((g) => ({
+                            ...g,
+                            items: all.filter(
+                              (s) => categorizeSymptom(s) === g.key,
+                            ),
+                          }));
+                          const known = new Set(groups.flatMap((g) => g.items));
+                          const extras = all.filter((s) => !known.has(s));
+                          if (extras.length) {
+                            const phys = groups.find((g) => g.key === "physical")!;
+                            phys.items = Array.from(new Set([...extras, ...phys.items]));
+                          }
+                          return groups
+                            .filter((g) => g.items.length > 0)
+                            .map((g) => (
+                              <div key={g.key}>
+                                <p className="mb-1.5 px-0.5 text-[10px] uppercase tracking-[0.18em] text-muted-foreground/80">
+                                  {g.label}
+                                </p>
+                                <div className="flex flex-wrap gap-1.5">
+                                  {g.items.map((s) => {
+                                    const active = draft.symptoms.includes(s);
+                                    return (
+                                      <button
+                                        key={s}
+                                        onClick={() =>
+                                          setDraft({
+                                            ...draft,
+                                            symptoms: active
+                                              ? draft.symptoms.filter((x) => x !== s)
+                                              : [...draft.symptoms, s],
+                                          })
+                                        }
+                                        className={`rounded-full border px-3 py-1 text-[11px] transition-all ${
+                                          active
+                                            ? "border-transparent bg-gradient-to-br from-blush/70 to-peach/60 text-foreground shadow-soft"
+                                            : "glass border-white/40 text-foreground/70 dark:border-white/10"
+                                        }`}
+                                      >
+                                        {s}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              </div>
+                            ));
+                        })()}
                       </div>
                     </div>
 
