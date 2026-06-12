@@ -853,6 +853,32 @@ const ALL_SYMPTOMS: string[] = Array.from(
   new Set(Object.values(SYMPTOM_POOL).flat()),
 );
 
+type SymptomCategory = "physical" | "emotional" | "wellness";
+
+const SYMPTOM_GROUPS: { key: SymptomCategory; label: string }[] = [
+  { key: "physical", label: "Physical" },
+  { key: "emotional", label: "Emotional" },
+  { key: "wellness", label: "Wellness" },
+];
+
+const EMOTIONAL_SYMPTOMS = new Set([
+  "calm", "tender", "anxious", "irritable", "tearful", "joyful", "hopeful",
+  "overwhelmed", "lonely", "grateful", "pms mood", "steady mood",
+  "calm focus", "high libido", "reflective",
+]);
+
+const WELLNESS_SYMPTOMS = new Set([
+  "restful sleep", "hydrated", "gentle movement", "nourished",
+  "mindful breath", "screen-free time", "time outdoors", "warm bath",
+]);
+
+function categorizeSymptom(s: string): SymptomCategory {
+  const k = s.toLowerCase();
+  if (EMOTIONAL_SYMPTOMS.has(k)) return "emotional";
+  if (WELLNESS_SYMPTOMS.has(k)) return "wellness";
+  return "physical";
+}
+
 const NOTES_POOL: Record<DayKind, string[]> = {
   period: [
     "Honoring my body with rest and a warm bath tonight.",
