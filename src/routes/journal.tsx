@@ -364,33 +364,88 @@ function JournalScreen() {
         >
           <div className="mb-3 flex items-center justify-between px-1">
             <h2 className="font-display text-base font-medium">Recent entries</h2>
-            <span className="text-[11px] text-muted-foreground">This week</span>
+            <span className="text-[11px] text-muted-foreground">
+              {entries.length === 0
+                ? "Nothing yet"
+                : `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`}
+            </span>
           </div>
           <div className="space-y-2.5">
-            {pastEntries.map((e, i) => (
-              <motion.div
-                key={i}
-                whileTap={{ scale: 0.98 }}
-                className="glass relative flex items-start gap-3 overflow-hidden rounded-2xl p-4 shadow-soft"
-              >
-                <div
-                  className={`pointer-events-none absolute inset-0 -z-0 bg-gradient-to-br ${e.tone} opacity-60`}
-                />
-                <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/60 text-primary shadow-soft dark:bg-white/10">
-                  <BookHeart className="h-4 w-4" strokeWidth={1.6} />
-                </div>
-                <div className="relative z-10 min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    {e.date}
-                  </p>
-                  <p className="mt-0.5 truncate text-sm leading-snug text-foreground">
-                    {e.preview}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            {recentEntries.length === 0 && (
+              <div className="glass rounded-2xl p-4 text-center text-[12px] italic text-muted-foreground shadow-soft">
+                Your first words will bloom here.
+              </div>
+            )}
+            {recentEntries.map((e) => {
+              const tone = toneFor(e.mood);
+              const isConfirming = confirmDeleteId === e.id;
+              return (
+                <motion.div
+                  key={e.id}
+                  layout
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => !isConfirming && setOpenEntry(e)}
+                  className="glass relative flex items-start gap-3 overflow-hidden rounded-2xl p-4 shadow-soft cursor-pointer"
+                >
+                  <div
+                    className={`pointer-events-none absolute inset-0 -z-0 bg-gradient-to-br ${tone} opacity-60`}
+                  />
+                  <div className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/60 text-primary shadow-soft dark:bg-white/10">
+                    <BookHeart className="h-4 w-4" strokeWidth={1.6} />
+                  </div>
+                  <div className="relative z-10 min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                        {e.dateLabel}
+                      </p>
+                      {e.mood && (
+                        <span className="text-[10px] capitalize text-muted-foreground/80">
+                          · {e.mood}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-sm leading-snug text-foreground">
+                      {e.text}
+                    </p>
+                  </div>
+                  <div
+                    className="relative z-10 flex shrink-0 items-center"
+                    onClick={(ev) => ev.stopPropagation()}
+                  >
+                    {isConfirming ? (
+                      <div className="flex items-center gap-1">
+                        <button
+                          onClick={() => handleDelete(e.id)}
+                          className="rounded-full bg-rose-400/90 px-2.5 py-1 text-[10px] font-medium text-white shadow-soft"
+                        >
+                          Release
+                        </button>
+                        <button
+                          onClick={() => setConfirmDeleteId(null)}
+                          className="rounded-full bg-white/60 px-2.5 py-1 text-[10px] text-foreground shadow-soft dark:bg-white/10"
+                        >
+                          Keep
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setConfirmDeleteId(e.id)}
+                        aria-label="Delete entry"
+                        className="flex h-7 w-7 items-center justify-center rounded-full bg-white/60 text-muted-foreground shadow-soft transition hover:text-rose-400 dark:bg-white/10"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                      </button>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.section>
+
 
         {/* Affirmation */}
         <motion.section
