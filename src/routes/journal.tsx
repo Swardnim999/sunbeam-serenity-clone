@@ -470,6 +470,88 @@ function JournalScreen() {
         </motion.section>
       </main>
 
+      {/* Read entry modal */}
+      <AnimatePresence>
+        {openEntry && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-30 flex items-end justify-center bg-black/30 backdrop-blur-sm sm:items-center"
+            onClick={() => setOpenEntry(null)}
+          >
+            <motion.div
+              initial={{ y: 40, opacity: 0, scale: 0.98 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 30, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass relative w-full max-w-md overflow-hidden rounded-t-[2rem] p-6 shadow-float sm:m-5 sm:rounded-[2rem]"
+            >
+              <div
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${toneFor(openEntry.mood)} opacity-50`}
+              />
+              <Flower2 className="pointer-events-none absolute -bottom-6 -right-6 h-32 w-32 text-white/20" strokeWidth={1} />
+              <div className="relative">
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                      {new Date(openEntry.createdAt).toLocaleDateString("en-US", {
+                        weekday: "long",
+                        month: "long",
+                        day: "numeric",
+                      })}
+                    </p>
+                    {openEntry.mood && (
+                      <p className="mt-1 font-display text-lg capitalize text-foreground">
+                        Feeling {openEntry.mood}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    onClick={() => setOpenEntry(null)}
+                    aria-label="Close"
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white/60 text-muted-foreground shadow-soft dark:bg-white/10"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-4 max-h-[55vh] overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed text-foreground/90">
+                  {openEntry.text}
+                </div>
+                <div className="mt-5 flex items-center justify-end gap-2">
+                  {confirmDeleteId === openEntry.id ? (
+                    <>
+                      <button
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="rounded-full bg-white/60 px-3 py-1.5 text-[11px] text-foreground shadow-soft dark:bg-white/10"
+                      >
+                        Keep
+                      </button>
+                      <button
+                        onClick={() => handleDelete(openEntry.id)}
+                        className="rounded-full bg-rose-400/90 px-3 py-1.5 text-[11px] font-medium text-white shadow-soft"
+                      >
+                        Release entry
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      onClick={() => setConfirmDeleteId(openEntry.id)}
+                      className="flex items-center gap-1.5 rounded-full bg-white/60 px-3 py-1.5 text-[11px] text-muted-foreground shadow-soft transition hover:text-rose-400 dark:bg-white/10"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                      Delete gently
+                    </button>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+
       {/* Bottom nav */}
       <motion.nav
         initial={{ y: 60, opacity: 0 }}
