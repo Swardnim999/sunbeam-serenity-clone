@@ -541,7 +541,7 @@ function JournalScreen() {
                       className="flex items-center gap-1.5 rounded-full bg-white/60 px-3 py-1.5 text-[11px] text-muted-foreground shadow-soft transition hover:text-rose-400 dark:bg-white/10"
                     >
                       <Trash2 className="h-3 w-3" />
-                      Delete gently
+                      Delete
                     </button>
                   )}
                 </div>
