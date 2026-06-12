@@ -72,26 +72,28 @@ const affirmations = [
   "Rest is not a reward. It is a right.",
 ];
 
-const pastEntries = [
-  {
-    date: "May 20",
-    preview: "Today I felt a quiet strength I didn't know I had...",
-    mood: "calm",
-    tone: "from-lavender/70 to-secondary/40",
-  },
-  {
-    date: "May 18",
-    preview: "The world felt heavy, but I wrapped myself in warmth...",
-    mood: "tender",
-    tone: "from-rose-300/70 to-pink-300/40",
-  },
-  {
-    date: "May 15",
-    preview: "I laughed until my ribs hurt. A good day.",
-    mood: "radiant",
-    tone: "from-peach/70 to-accent/40",
-  },
-];
+type JournalEntry = {
+  id: string;
+  createdAt: number;
+  dateLabel: string;
+  mood: string | null;
+  text: string;
+};
+
+const STORAGE_KEY = "bloom.journal.entries.v1";
+const MOOD_TONES: Record<string, string> = {
+  blooming: "from-blush/70 to-petal/40",
+  radiant: "from-peach/70 to-accent/40",
+  calm: "from-lavender/70 to-secondary/40",
+  tender: "from-rose-300/70 to-pink-300/40",
+  heavy: "from-slate-300/70 to-slate-400/40",
+  hopeful: "from-peach/60 to-lavender/40",
+};
+const toneFor = (m: string | null) =>
+  (m && MOOD_TONES[m]) || "from-blush/60 to-lavender/40";
+
+const formatShortDate = (ts: number) =>
+  new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 function JournalScreen() {
   const [mood, setMood] = useState<string | null>(null);
@@ -99,12 +101,58 @@ function JournalScreen() {
   const [saved, setSaved] = useState(false);
   const [promptIndex, setPromptIndex] = useState(0);
   const [affirmationIndex] = useState(() => Math.floor(Math.random() * affirmations.length));
+  const [entries, setEntries] = useState<JournalEntry[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+  const [openEntry, setOpenEntry] = useState<JournalEntry | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as JournalEntry[];
+        if (Array.isArray(parsed)) setEntries(parsed);
+      }
+    } catch {
+      // ignore
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    } catch {
+      // ignore
+    }
+  }, [entries, hydrated]);
 
   const handleSave = () => {
-    if (!entry.trim()) return;
+    const text = entry.trim();
+    if (!text) return;
+    const now = Date.now();
+    const newEntry: JournalEntry = {
+      id: `${now}-${Math.random().toString(36).slice(2, 8)}`,
+      createdAt: now,
+      dateLabel: formatShortDate(now),
+      mood,
+      text,
+    };
+    setEntries((prev) => [newEntry, ...prev]);
+    setEntry("");
     setSaved(true);
     setTimeout(() => setSaved(false), 2200);
   };
+
+  const handleDelete = (id: string) => {
+    setEntries((prev) => prev.filter((e) => e.id !== id));
+    setConfirmDeleteId(null);
+    setOpenEntry((curr) => (curr?.id === id ? null : curr));
+  };
+
+  const recentEntries = useMemo(() => entries.slice(0, 8), [entries]);
+
 
   const today = new Date().toLocaleDateString("en-US", {
     weekday: "long",
