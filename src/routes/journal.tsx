@@ -21,6 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useTodayMood } from "@/lib/mood-store";
 
 
 export const Route = createFileRoute("/journal")({
