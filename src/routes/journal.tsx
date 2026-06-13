@@ -10,7 +10,6 @@ import {
   PenLine,
   Heart,
   Wind,
-  Flower2,
   Sun,
   Moon,
   CloudRain,
