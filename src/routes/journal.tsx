@@ -256,8 +256,9 @@ function JournalScreen() {
                     {mood === "radiant" && "Your energy is magnetic today. Shine softly."}
                     {mood === "calm" && "Peace is not the absence of feeling — it is presence."}
                     {mood === "tender" && "Softness is not weakness. It is a kind of power."}
+                    {mood === "reflective" && "Stillness has its own quiet wisdom. Listen in."}
                     {mood === "heavy" && "It's okay to feel the weight. You don't have to carry it alone."}
-                    {mood === "hopeful" && "Hope is a whisper that keeps you moving forward."}
+                    {mood === "low" && "Low days are part of the bloom. Be gentle with yourself."}
                   </p>
                 </motion.div>
               )}
