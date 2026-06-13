@@ -842,10 +842,9 @@ const MOOD_OPTIONS = [
   { label: "Radiant", icon: Sun },
   { label: "Calm", icon: Wind },
   { label: "Tender", icon: Heart },
-  { label: "Reflective", icon: Cloud },
-  { label: "Energized", icon: Zap },
-  { label: "Grounded", icon: Leaf },
-  { label: "Soft", icon: Smile },
+  { label: "Reflective", icon: Moon },
+  { label: "Heavy", icon: CloudRain },
+  { label: "Low", icon: Frown },
 ] as const;
 
 const SYMPTOM_POOL: Record<DayKind, string[]> = {
