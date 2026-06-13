@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { loadTodaysSymptoms } from "./symptoms";
+import { useTodayMood } from "@/lib/mood-store";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
