@@ -46,7 +46,7 @@ export const Route = createFileRoute("/dashboard")({
 
 
 function HomeDashboard() {
-  const [mood, setMood] = useState<string | null>("calm");
+  const [mood, setMood] = useTodayMood();
   const [water, setWater] = useState(5);
   const [symptoms, setSymptoms] = useState<string[]>([]);
 
