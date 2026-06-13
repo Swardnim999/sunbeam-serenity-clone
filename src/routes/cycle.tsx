@@ -25,7 +25,7 @@ import {
   Check,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useTodayMood, setMoodFor, labelToMood, moodToLabel } from "@/lib/mood-store";
+import { useTodayMood, setMoodFor, labelToMood, moodToLabel, todayKey } from "@/lib/mood-store";
 
 export const Route = createFileRoute("/cycle")({
   component: CycleScreen,
