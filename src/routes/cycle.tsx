@@ -25,6 +25,7 @@ import {
   Check,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useTodayMood, setMoodFor, labelToMood, moodToLabel, todayKey } from "@/lib/mood-store";
 
 export const Route = createFileRoute("/cycle")({
   component: CycleScreen,
@@ -78,7 +79,7 @@ function saveOverride(key: string, draft: DayDraft) {
 }
 
 function CycleScreen() {
-  const [mood, setMood] = useState<string | null>(null);
+  const [mood, setMood] = useTodayMood();
   const [selectedDate, setSelectedDate] = useState<number | null>(null);
   const [overrides, setOverrides] = useState<Record<string, DayDraft>>({});
   const [draft, setDraft] = useState<DayDraft | null>(null);
@@ -143,16 +144,27 @@ function CycleScreen() {
     }
     const key = dateKey(selectedDate);
     const existing = overrides[key];
-    setDraft(
+    const isToday = selectedDate === todayDate;
+    const sharedLabel = isToday && mood ? moodToLabel(mood) : null;
+    const base =
       existing ?? {
         mood: selectedDetail.mood,
         symptoms: selectedDetail.symptoms,
         note: selectedDetail.note,
         onPeriod: selectedDetail.kind === "period",
-      },
-    );
+      };
+    setDraft(sharedLabel ? { ...base, mood: sharedLabel } : base);
     setSaved(false);
   }, [selectedDate]);
+
+  // Live-sync: when editing today's sheet, propagate mood changes to shared store
+  useEffect(() => {
+    if (selectedDate === null || !draft) return;
+    if (selectedDate !== todayDate) return;
+    const key = labelToMood(draft.mood);
+    if (key !== mood) setMoodFor(todayKey(), key);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft?.mood, selectedDate]);
 
   const handleSave = () => {
     if (selectedDate === null || !draft) return;

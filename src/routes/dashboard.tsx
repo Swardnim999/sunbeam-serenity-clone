@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { loadTodaysSymptoms } from "./symptoms";
+import { useTodayMood } from "@/lib/mood-store";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 14 },
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/dashboard")({
 
 
 function HomeDashboard() {
-  const [mood, setMood] = useState<string | null>("calm");
+  const [mood, setMood] = useTodayMood();
   const [water, setWater] = useState(5);
   const [symptoms, setSymptoms] = useState<string[]>([]);
 

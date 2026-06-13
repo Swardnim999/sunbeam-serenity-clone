@@ -21,6 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { useTodayMood } from "@/lib/mood-store";
 
 
 export const Route = createFileRoute("/journal")({
@@ -99,7 +100,7 @@ const formatShortDate = (ts: number) =>
   new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
 function JournalScreen() {
-  const [mood, setMood] = useState<string | null>(null);
+  const [mood, setMood] = useTodayMood();
   const [entry, setEntry] = useState("");
   const [saved, setSaved] = useState(false);
   const [promptIndex, setPromptIndex] = useState(0);
