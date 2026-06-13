@@ -79,7 +79,7 @@ function saveOverride(key: string, draft: DayDraft) {
 }
 
 function CycleScreen() {
-  const [mood, setMood] = useState<string | null>(null);
+  const [mood, setMood] = useTodayMood();
   const [selectedDate, setSelectedDate] = useState<number | null>(null);
   const [overrides, setOverrides] = useState<Record<string, DayDraft>>({});
   const [draft, setDraft] = useState<DayDraft | null>(null);
