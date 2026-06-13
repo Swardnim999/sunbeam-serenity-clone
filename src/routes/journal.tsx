@@ -10,9 +10,10 @@ import {
   PenLine,
   Heart,
   Wind,
-  Cloud,
-  Smile,
-  Flame,
+  Sun,
+  Moon,
+  CloudRain,
+  Frown,
   Save,
   Feather,
   Lock,
@@ -48,11 +49,12 @@ const fadeUp = {
 
 const moods = [
   { key: "blooming", label: "Blooming", icon: Flower2, tone: "from-blush/80 to-petal/60", text: "rose" },
-  { key: "radiant", label: "Radiant", icon: Flame, tone: "from-peach/80 to-accent/60", text: "peach" },
+  { key: "radiant", label: "Radiant", icon: Sun, tone: "from-peach/80 to-accent/60", text: "peach" },
   { key: "calm", label: "Calm", icon: Wind, tone: "from-lavender/80 to-secondary/60", text: "lavender" },
   { key: "tender", label: "Tender", icon: Heart, tone: "from-rose-300/80 to-pink-300/60", text: "pink" },
-  { key: "heavy", label: "Heavy", icon: Cloud, tone: "from-slate-300/80 to-slate-400/60", text: "slate" },
-  { key: "hopeful", label: "Hopeful", icon: Smile, tone: "from-peach/70 to-lavender/60", text: "peach" },
+  { key: "reflective", label: "Reflective", icon: Moon, tone: "from-indigo-300/80 to-lavender/60", text: "indigo" },
+  { key: "heavy", label: "Heavy", icon: CloudRain, tone: "from-slate-400/80 to-slate-500/60", text: "slate" },
+  { key: "low", label: "Low", icon: Frown, tone: "from-slate-300/80 to-slate-400/60", text: "slate" },
 ];
 
 const prompts = [
@@ -86,8 +88,9 @@ const MOOD_TONES: Record<string, string> = {
   radiant: "from-peach/70 to-accent/40",
   calm: "from-lavender/70 to-secondary/40",
   tender: "from-rose-300/70 to-pink-300/40",
-  heavy: "from-slate-300/70 to-slate-400/40",
-  hopeful: "from-peach/60 to-lavender/40",
+  reflective: "from-indigo-300/70 to-lavender/40",
+  heavy: "from-slate-400/70 to-slate-500/40",
+  low: "from-slate-300/70 to-slate-400/40",
 };
 const toneFor = (m: string | null) =>
   (m && MOOD_TONES[m]) || "from-blush/60 to-lavender/40";
@@ -253,8 +256,9 @@ function JournalScreen() {
                     {mood === "radiant" && "Your energy is magnetic today. Shine softly."}
                     {mood === "calm" && "Peace is not the absence of feeling — it is presence."}
                     {mood === "tender" && "Softness is not weakness. It is a kind of power."}
+                    {mood === "reflective" && "Stillness has its own quiet wisdom. Listen in."}
                     {mood === "heavy" && "It's okay to feel the weight. You don't have to carry it alone."}
-                    {mood === "hopeful" && "Hope is a whisper that keeps you moving forward."}
+                    {mood === "low" && "Low days are part of the bloom. Be gentle with yourself."}
                   </p>
                 </motion.div>
               )}

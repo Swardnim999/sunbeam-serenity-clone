@@ -10,11 +10,11 @@ import {
   CalendarDays,
   BookHeart,
   User,
-  Smile,
   Frown,
-  Meh,
   Sun,
-  Cloud,
+  Wind,
+  Moon,
+  CloudRain,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { loadTodaysSymptoms } from "./symptoms";
@@ -211,12 +211,13 @@ function HomeDashboard() {
           </div>
           <div className="mt-4 flex justify-between">
             {[
-              { id: "joyful", icon: Sun, label: "Joyful" },
-              { id: "calm", icon: Smile, label: "Calm" },
+              { id: "blooming", icon: Flower2, label: "Blooming" },
+              { id: "radiant", icon: Sun, label: "Radiant" },
+              { id: "calm", icon: Wind, label: "Calm" },
               { id: "tender", icon: Heart, label: "Tender" },
-              { id: "tired", icon: Cloud, label: "Tired" },
+              { id: "reflective", icon: Moon, label: "Reflective" },
+              { id: "heavy", icon: CloudRain, label: "Heavy" },
               { id: "low", icon: Frown, label: "Low" },
-              { id: "meh", icon: Meh, label: "Meh" },
             ].map(({ id, icon: Icon, label }) => {
               const active = mood === id;
               return (

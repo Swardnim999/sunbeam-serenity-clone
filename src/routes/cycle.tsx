@@ -17,6 +17,9 @@ import {
   Zap,
   Cloud,
   Smile,
+  Moon,
+  CloudRain,
+  Frown,
   X,
   NotebookPen,
   Check,
@@ -378,8 +381,10 @@ function CycleScreen() {
               { key: "blooming", label: "Blooming", icon: Flower2, tone: "from-blush/70 to-petal/50" },
               { key: "radiant", label: "Radiant", icon: Sun, tone: "from-peach/70 to-accent/50" },
               { key: "calm", label: "Calm", icon: Wind, tone: "from-lavender/70 to-secondary/50" },
-              { key: "sensitive", label: "Sensitive", icon: Heart, tone: "from-rose-300/70 to-pink-300/50" },
-              { key: "low", label: "Low", icon: Cloud, tone: "from-slate-300/70 to-slate-400/50" },
+              { key: "tender", label: "Tender", icon: Heart, tone: "from-rose-300/70 to-pink-300/50" },
+              { key: "reflective", label: "Reflective", icon: Moon, tone: "from-indigo-300/70 to-lavender/50" },
+              { key: "heavy", label: "Heavy", icon: CloudRain, tone: "from-slate-400/70 to-slate-500/50" },
+              { key: "low", label: "Low", icon: Frown, tone: "from-slate-300/70 to-slate-400/50" },
             ].map(({ key, label, icon: Icon, tone }) => {
               const active = mood === key;
               return (
@@ -422,7 +427,9 @@ function CycleScreen() {
               {mood === "blooming" && "You are in full bloom — carry this energy gently."}
               {mood === "radiant" && "Your light is shining bright today."}
               {mood === "calm" && "A peaceful day is a gift — breathe it in."}
-              {mood === "sensitive" && "Honor your softness; it is a kind of strength."}
+              {mood === "tender" && "Honor your softness; it is a kind of strength."}
+              {mood === "reflective" && "Stillness has its own quiet wisdom. Listen in."}
+              {mood === "heavy" && "It's okay to feel the weight. You don't have to carry it alone."}
               {mood === "low" && "Rest is productive. Be tender with yourself."}
             </motion.p>
           )}
@@ -835,10 +842,9 @@ const MOOD_OPTIONS = [
   { label: "Radiant", icon: Sun },
   { label: "Calm", icon: Wind },
   { label: "Tender", icon: Heart },
-  { label: "Reflective", icon: Cloud },
-  { label: "Energized", icon: Zap },
-  { label: "Grounded", icon: Leaf },
-  { label: "Soft", icon: Smile },
+  { label: "Reflective", icon: Moon },
+  { label: "Heavy", icon: CloudRain },
+  { label: "Low", icon: Frown },
 ] as const;
 
 const SYMPTOM_POOL: Record<DayKind, string[]> = {
