@@ -10,11 +10,11 @@ import {
   CalendarDays,
   BookHeart,
   User,
-  Smile,
   Frown,
-  Meh,
   Sun,
-  Cloud,
+  Wind,
+  Moon,
+  CloudRain,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { loadTodaysSymptoms } from "./symptoms";
